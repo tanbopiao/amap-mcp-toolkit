@@ -44,3 +44,9 @@ python3 xiangxu.py --spec amap_openapi.json --base-url https://restapi.amap.com
 ## 符合性声明
 
 见 `符合性声明-草稿.md`（官方模板发布后按模板重排）。
+
+
+## Contact / 联系
+
+- Email: [195162494@qq.com](mailto:195162494@qq.com)
+- Website / 官网: [huodouai.com](https://www.huodouai.com)
