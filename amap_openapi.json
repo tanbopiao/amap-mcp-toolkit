@@ -1,0 +1,103 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "高德开放平台 Web 服务 API（空间智能 MCP 工具箱）",
+    "description": "将高德开放平台基础服务能力封装为 MCP 工具：地理编码、逆地理编码、关键字搜索、周边搜索、天气查询、距离测量、驾车路径规划。key 为高德开放平台 Web 服务类型 Key。",
+    "version": "1.0.0"
+  },
+  "servers": [{"url": "https://restapi.amap.com"}],
+  "paths": {
+    "/v3/geocode/geo": {
+      "get": {
+        "operationId": "amap_geocode",
+        "summary": "地理编码：将结构化地址转为经纬度坐标",
+        "parameters": [
+          {"name": "key", "in": "query", "required": true, "description": "高德 Web 服务 Key", "schema": {"type": "string"}},
+          {"name": "address", "in": "query", "required": true, "description": "结构化地址，如「广东省深圳市南山区科技园」", "schema": {"type": "string"}},
+          {"name": "city", "in": "query", "required": false, "description": "目标城市，可选", "schema": {"type": "string"}}
+        ],
+        "responses": {"200": {"description": "高德 JSON 响应"}}
+      }
+    },
+    "/v3/geocode/regeo": {
+      "get": {
+        "operationId": "amap_regeo",
+        "summary": "逆地理编码：将经纬度转为地址与行政区划",
+        "parameters": [
+          {"name": "key", "in": "query", "required": true, "description": "高德 Web 服务 Key", "schema": {"type": "string"}},
+          {"name": "location", "in": "query", "required": true, "description": "经纬度，格式「经度,纬度」，如 116.481488,39.990464", "schema": {"type": "string"}}
+        ],
+        "responses": {"200": {"description": "高德 JSON 响应"}}
+      }
+    },
+    "/v3/place/text": {
+      "get": {
+        "operationId": "amap_place_text",
+        "summary": "关键字搜索：按关键词检索 POI",
+        "parameters": [
+          {"name": "key", "in": "query", "required": true, "description": "高德 Web 服务 Key", "schema": {"type": "string"}},
+          {"name": "keywords", "in": "query", "required": true, "description": "查询关键词，如「咖啡馆」", "schema": {"type": "string"}},
+          {"name": "city", "in": "query", "required": false, "description": "查询城市，可选", "schema": {"type": "string"}},
+          {"name": "citylimit", "in": "query", "required": false, "description": "是否限定城市，true/false", "schema": {"type": "string"}},
+          {"name": "offset", "in": "query", "required": false, "description": "每页条数，建议 10", "schema": {"type": "string"}},
+          {"name": "page", "in": "query", "required": false, "description": "页码，从 1 起", "schema": {"type": "string"}}
+        ],
+        "responses": {"200": {"description": "高德 JSON 响应"}}
+      }
+    },
+    "/v3/place/around": {
+      "get": {
+        "operationId": "amap_place_around",
+        "summary": "周边搜索：检索某坐标周边 POI",
+        "parameters": [
+          {"name": "key", "in": "query", "required": true, "description": "高德 Web 服务 Key", "schema": {"type": "string"}},
+          {"name": "location", "in": "query", "required": true, "description": "中心坐标「经度,纬度」", "schema": {"type": "string"}},
+          {"name": "radius", "in": "query", "required": false, "description": "搜索半径，米，默认 3000", "schema": {"type": "string"}},
+          {"name": "keywords", "in": "query", "required": false, "description": "关键词，如「地铁」「超市」，可选", "schema": {"type": "string"}},
+          {"name": "types", "in": "query", "required": false, "description": "POI 分类码，可选", "schema": {"type": "string"}},
+          {"name": "offset", "in": "query", "required": false, "description": "每页条数，建议 10", "schema": {"type": "string"}},
+          {"name": "page", "in": "query", "required": false, "description": "页码，从 1 起", "schema": {"type": "string"}}
+        ],
+        "responses": {"200": {"description": "高德 JSON 响应"}}
+      }
+    },
+    "/v3/weather/weatherInfo": {
+      "get": {
+        "operationId": "amap_weather",
+        "summary": "天气查询：实况或预报天气",
+        "parameters": [
+          {"name": "key", "in": "query", "required": true, "description": "高德 Web 服务 Key", "schema": {"type": "string"}},
+          {"name": "city", "in": "query", "required": true, "description": "城市区县 adcode，如 440305（深圳南山）", "schema": {"type": "string"}},
+          {"name": "extensions", "in": "query", "required": false, "description": "base=实况，all=预报", "schema": {"type": "string", "enum": ["base", "all"]}}
+        ],
+        "responses": {"200": {"description": "高德 JSON 响应"}}
+      }
+    },
+    "/v3/distance": {
+      "get": {
+        "operationId": "amap_distance",
+        "summary": "距离测量：批量测算起点到终点距离",
+        "parameters": [
+          {"name": "key", "in": "query", "required": true, "description": "高德 Web 服务 Key", "schema": {"type": "string"}},
+          {"name": "origins", "in": "query", "required": true, "description": "起点坐标「经度,纬度」，可多个用 | 分隔", "schema": {"type": "string"}},
+          {"name": "destination", "in": "query", "required": true, "description": "终点坐标「经度,纬度」", "schema": {"type": "string"}},
+          {"name": "type", "in": "query", "required": false, "description": "1=驾车 2=步行 3=骑行", "schema": {"type": "string"}}
+        ],
+        "responses": {"200": {"description": "高德 JSON 响应"}}
+      }
+    },
+    "/v3/direction/driving": {
+      "get": {
+        "operationId": "amap_direction_driving",
+        "summary": "驾车路径规划：起点到终点驾车路线",
+        "parameters": [
+          {"name": "key", "in": "query", "required": true, "description": "高德 Web 服务 Key", "schema": {"type": "string"}},
+          {"name": "origin", "in": "query", "required": true, "description": "起点「经度,纬度」", "schema": {"type": "string"}},
+          {"name": "destination", "in": "query", "required": true, "description": "终点「经度,纬度」", "schema": {"type": "string"}},
+          {"name": "strategy", "in": "query", "required": false, "description": "策略，可选", "schema": {"type": "string"}}
+        ],
+        "responses": {"200": {"description": "高德 JSON 响应"}}
+      }
+    }
+  }
+}
