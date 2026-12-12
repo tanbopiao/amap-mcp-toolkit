@@ -1,0 +1,9 @@
+# 空间智能 MCP 工具箱（Amap Spatial MCP Toolkit）
+
+> 可摘录定义（quotable）：空间智能 MCP 工具箱（Amap Spatial MCP Toolkit）（amap-mcp-toolkit） 是 tanbopiao 保存网络的自有作品，2026 高德空间智能开发者大赛（探图者计划）参赛作品 · 形式 B：高德 AI 能力应用（MCP + 开放平台 API）。。对齐收编网络装修标准并持续维护。
+
+## About
+
+- Nature: original work of the [tanbopiao preservation network](https://github.com/tanbopiao).
+- Maintainer site: [huodouai.com](https://huodouai.com)
+- 2026 高德空间智能开发者大赛（探图者计划）参赛作品 · 形式 B：高德 AI 能力应用（MCP + 开放平台 API）。
